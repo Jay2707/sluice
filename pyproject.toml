@@ -1,0 +1,38 @@
+[project]
+name = "sluice"
+version = "1.0.0"
+description = "One gate for every LLM call: budgets and rate limits per team, automatic failover between providers"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "anthropic>=2.25,<3",
+    "fastapi>=0.168,<1",
+    "httpx2>=2.18,<3",
+    "opentelemetry-exporter-otlp-proto-http>=1.46,<2",
+    "opentelemetry-sdk>=1.46,<2",
+    "prometheus-client>=0.27,<1",
+    "redis>=8.2,<9",
+    "uvicorn[standard]>=0.58,<1",
+]
+
+[dependency-groups]
+dev = ["openai>=3.76,<4", "pytest>=9.2,<10", "pytest-asyncio>=1.5,<2", "ruff>=0.17,<1"]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sluice"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "S"]
+per-file-ignores = { "tests/*" = ["S"], "demo/*" = ["S"] }

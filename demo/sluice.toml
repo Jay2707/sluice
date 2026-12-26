@@ -1,0 +1,54 @@
+# The demo: three stand-in providers and four teams. The key of a team is demo- and its name.
+
+[providers.openai]
+kind = "openai"
+base_url = "http://providers:9000/openai/v1"
+timeout = 5
+
+[providers.anthropic]
+kind = "anthropic"
+base_url = "http://providers:9000/anthropic"
+key_env = "ANTHROPIC_API_KEY"    # any text will do here
+timeout = 5
+
+[providers.ollama]
+kind = "openai"
+base_url = "http://providers:9000/ollama/v1"
+timeout = 5
+
+[models.smart]
+routes = [
+  { provider = "openai", model = "gpt-6.2-sol", input = 2, cached = 0.1, output = 10 },
+  { provider = "anthropic", model = "claude-opus-5-6", input = 4, cached = 0.2, output = 20 },
+  { provider = "ollama", model = "qwen3:8b", input = 0, output = 0 },
+]
+
+[models.fast]
+routes = [
+  { provider = "openai", model = "gpt-6-luna", input = 0.1, cached = 0.01, output = 0.5 },
+  { provider = "ollama", model = "qwen3:8b", input = 0, output = 0 },
+]
+
+[teams.support]
+sha256 = "000bdb5e82644cece10760f442fb24856cd64333e041f2e23bef2bf924186fd3"
+budget_usd = 2
+requests_per_minute = 1200
+tokens_per_minute = 1000000
+
+[teams.search]
+sha256 = "ec981bbad6e15352eb822af9546269f39107f4058cb51b68d9efb9c9964dbf6d"
+budget_usd = 1
+requests_per_minute = 1200
+tokens_per_minute = 1000000
+
+[teams.research]                 # a small budget, to see one run out
+sha256 = "6fbc946c84777d9988b8363f14000133f1850b53daace8347237b8f63a7b3e0e"
+budget_usd = 0.4
+requests_per_minute = 1200
+tokens_per_minute = 1000000
+
+[teams.interns]                  # a tight rate limit, to see it work
+sha256 = "8783ab5ff1bc4841978b14e1a9e58607bfb4f04ea44c722804390d386efe781a"
+budget_usd = 1
+requests_per_minute = 60
+tokens_per_minute = 100000

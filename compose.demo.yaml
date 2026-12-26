@@ -1,0 +1,23 @@
+# Added to compose.yaml, this runs everything without keys or cost: stand-in providers, four busy teams, and outages.
+#   docker compose -f compose.yaml -f compose.demo.yaml up --build
+
+name: sluice-demo
+
+services:
+  gateway:
+    environment: { ANTHROPIC_API_KEY: demo }
+    volumes: !override ["./demo/sluice.toml:/etc/sluice/sluice.toml:ro"]
+    depends_on: { providers: { condition: service_started } }
+
+  providers:
+    build: .
+    command: uvicorn demo.provider:app --host 0.0.0.0 --port 9000 --no-access-log
+    environment: { PACE: "0.8" }
+    ports: ["127.0.0.1:9000:9000"]
+    healthcheck: { disable: true }
+
+  traffic:
+    build: .
+    command: python -m demo.traffic
+    healthcheck: { disable: true }
+    depends_on: { gateway: { condition: service_healthy } }
